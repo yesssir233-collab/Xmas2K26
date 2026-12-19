@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#24140d">
+  <title>Babbo Natale – Bar Milan | Realtà aumentata</title>
+  <script type="module" src="https://unpkg.com/@google/model-viewer@4.1.0/dist/model-viewer.min.js"></script>
+  <style>
+    :root { color-scheme: dark; --gold:#d8aa55; --cream:#fff4df; }
+    * { box-sizing: border-box; }
+    body { margin:0; min-height:100vh; background:radial-gradient(ellipse at top,#57351e 0%,#21130d 62%,#120b08 100%); color:var(--cream); font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; display:flex; justify-content:center; }
+    main { width:min(100%,760px); padding:22px 16px 30px; text-align:center; }
+    .brand { color:var(--gold); font-family:Georgia,serif; font-size:clamp(34px,8vw,52px); line-height:1; margin:8px 0 7px; }
+    h1 { font-family:Georgia,serif; font-size:clamp(21px,5vw,29px); font-weight:500; margin:12px 0 8px; }
+    p { color:#ead9c4; line-height:1.5; margin:0 auto 16px; max-width:540px; }
+    model-viewer { width:100%; height:min(66vh,620px); min-height:360px; background:linear-gradient(145deg,#382316,#1c100b); border:1px solid rgba(216,170,85,.5); border-radius:20px; overflow:hidden; --poster-color:transparent; }
+    .ar-button { position:absolute; bottom:18px; left:50%; transform:translateX(-50%); border:0; border-radius:999px; padding:14px 22px; background:var(--gold); color:#24140d; font-weight:750; font-size:16px; white-space:nowrap; box-shadow:0 5px 22px #0008; }
+    .ar-button:focus-visible { outline:3px solid white; outline-offset:3px; }
+    .hint { font-size:13px; margin-top:13px; color:#cdb99f; }
+    #status { font-size:13px; color:#e7c98f; min-height:20px; margin-top:10px; }
+    @media (max-width:420px) { main{padding:18px 12px 24px} model-viewer{min-height:330px;height:60vh} }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="brand">Bar Milan</div>
+    <h1>Un augurio speciale in realtà aumentata</h1>
+    <p>Ruota Babbo Natale, ingrandiscilo e, se il dispositivo lo supporta, portalo nella tua stanza.</p>
+
+    <model-viewer
+      id="santa"
+      src="./hf_20261029_073351_ce57740d-a1c7-4c2e-80a5-00026ec23e13.glb"
+      alt="Modello 3D di Babbo Natale del Bar Milan"
+      camera-controls
+      touch-action="pan-y"
+      auto-rotate
+      rotation-per-second="18deg"
+      shadow-intensity="1"
+      exposure="1"
+      ar
+      ar-modes="scene-viewer webxr"
+      ar-scale="auto"
+      camera-orbit="0deg 75deg 2.5m"
+      field-of-view="30deg">
+      <button slot="ar-button" class="ar-button">📷 Visualizza nella tua stanza</button>
+      <div slot="poster" style="padding:24px;color:#fff4df">Caricamento del modello 3D…</div>
+    </model-viewer>
+    <div id="status" role="status" aria-live="polite">Se il modello non compare, controlla la connessione e ricarica la pagina.</div>
+    <div class="hint">Su Android, apri questa pagina con Chrome. Per l'AR potrebbe essere necessario Google Play Services per AR.</div>
+  </main>
+  <script>
+    const viewer = document.querySelector('#santa');
+    const status = document.querySelector('#status');
+    viewer.addEventListener('load', () => { status.textContent = 'Modello caricato. Trascina per ruotarlo oppure premi il pulsante AR.'; });
+    viewer.addEventListener('error', () => { status.textContent = 'Impossibile caricare il modello. Verifica che il file GLB sia nella stessa cartella di index.html e che il nome coincida esattamente.'; });
+  </script>
+</body>
+</html>
